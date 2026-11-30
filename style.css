@@ -1,0 +1,22 @@
+body{
+    background-color: bisque;
+    color: white;
+}
+
+.name{
+    background-color: orange;
+    height: 200px;
+    width: 1510px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    color: white;
+
+}
+.pizzas{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
