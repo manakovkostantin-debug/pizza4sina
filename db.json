@@ -1,5 +1,3 @@
-{
-  "pizza": [
 
     {
     "id": 1,
@@ -172,5 +170,4 @@
       "photo_url": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQMCEFDYkj_o1nGiXK8J07x1ZkKYytRqHTA5j7YehCcAA&s=10",
       "balance": 287
     }
-  ]
-}
+
