@@ -1,0 +1,71 @@
+let url = 'https://pokeapi.co/api/v2/pokemon?limit=127';
+let arr = [];
+let ress = document.getElementById('results'); // Виправив назву змінної тут (було resultElement)
+let pokemons;
+let form = document.getElementById('sort-form')
+let sortedPokemons
+
+fetch(url)
+    .then(async function(response) {
+        let data = await response.json();
+        data.results.forEach(pokemon => {
+            let promise  = new Promise(function(resolve, reject) {
+                fetch(pokemon.url)
+                    .then(async function(response) {
+                        if (response.status === 200) {
+                            let pokemonData = await response.json();
+                            resolve(pokemonData);
+                        }
+                        else {
+                            reject(response.statusText);
+                        }
+                    })
+                    .catch(async function(error) {
+                        reject(error);
+                    })
+            })
+            arr.push(promise);
+        })
+
+
+
+    })
+
+function drawPokemon(pokemon) {
+    let pokemonElement = document.createElement('div');
+    pokemonElement.classList.add('pokemon');
+    pokemonElement.innerHTML = `
+        <p>id: #${pokemon.id}</p>
+        <hr>
+        <h1>${pokemon.name}</h1>
+        <img src="${pokemon.sprites.front_default}">
+        <div class="stats">
+            <p class="hp"> ${pokemon.stats[0].base_stat}</p>
+            <p class="attack">${pokemon.stats[1].base_stat}</p>
+            <p class="defence"> ${pokemon.stats[2].base_stat}</p>
+        </div>
+    `
+    let typeList = document.createElement('ul');
+    populateListWithTypes(pokemon.types, typeList)
+    pokemonElement.appendChild(typeList);
+
+    ress.appendChild(pokemonElement);
+}
+
+function populateListWithTypes(types, ul) {
+    types.forEach(function(type){
+        let typeItem = document.createElement('li');
+        typeItem.innerText = type.type.name;
+        ul.appendChild(typeItem);
+    });
+}
+function redraw(){
+    ress.innerHTML = null;
+    sortedPokemons.forEach(pokemon => drawPokemon(pokemon))
+}
+
+form.addEventListener('change', function(event) {
+
+
+
+
